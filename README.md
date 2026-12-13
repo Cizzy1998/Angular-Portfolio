@@ -35,7 +35,7 @@ To add a resume download, export the resume to PDF, save it as `public/resume.pd
 
 ## Deploy to Cloudflare (Workers, one-time setup)
 
-The site deploys as a Cloudflare Worker that serves static files. `wrangler.jsonc` tells Cloudflare where the built files are, and `.node-version` pins Node 22 for the build, so no dashboard variables are needed.
+The site deploys as a Cloudflare Worker that serves static files. `wrangler.jsonc` tells Cloudflare where the built files are, and `.node-version` pins the exact Node version for the build, so no dashboard variables are needed.
 
 1. In https://dash.cloudflare.com go to **Workers & Pages** → **Create** → **Import a repository**, and pick `Angular-Portfolio`.
 2. Build settings:
