@@ -1,6 +1,6 @@
 # Francis Biasbas · Portfolio
 
-Personal portfolio built with Angular 22 (standalone components, signals) and prerendered to static HTML, hosted on Cloudflare Pages.
+Personal portfolio built with Angular 22 (standalone components, signals) and prerendered to static HTML, hosted on Cloudflare.
 
 ## Run it locally
 
@@ -33,23 +33,24 @@ To add a resume download, export the resume to PDF, save it as `public/resume.pd
 - `src/app/app.routes.server.ts` tells Angular to prerender every route, including one page per case study. The build output is plain HTML, CSS and JS, so it loads fast and shows properly in Google and LinkedIn link previews.
 - `angular.json` uses `"outputMode": "static"`, so there is no server to run or pay for.
 
-## Deploy to Cloudflare Pages (one-time setup)
+## Deploy to Cloudflare (Workers, one-time setup)
 
-1. Sign up or log in at https://dash.cloudflare.com.
-2. Go to **Workers & Pages** → **Create** → **Pages** tab → **Connect to Git**.
-3. Authorise GitHub and pick the `Angular-Portfolio` repository.
-4. Use these build settings:
-   - Production branch: `main`
-   - Framework preset: `None`
+The site deploys as a Cloudflare Worker that serves static files. `wrangler.jsonc` tells Cloudflare where the built files are, and `.node-version` pins Node 22 for the build, so no dashboard variables are needed.
+
+1. In https://dash.cloudflare.com go to **Workers & Pages** → **Create** → **Import a repository**, and pick `Angular-Portfolio`.
+2. Build settings:
    - Build command: `npm run build`
-   - Build output directory: `dist/portfolio/browser`
-   - Environment variable: `NODE_VERSION` = `22`
-5. Click **Save and Deploy**. Your site goes live at `https://<project-name>.pages.dev`.
+   - Deploy command: `npx wrangler deploy` (the default)
+   - Non-production branch deploy command: `npx wrangler versions upload` (the default)
+3. The Worker name must match `name` in `wrangler.jsonc` (`angular-portfolio`).
+4. Under **Settings → Build → Branch control**, keep `main` as the production branch and turn on builds for non-production branches, so pull requests get a preview link.
 
-After that, every push to `main` redeploys automatically, and every pull request gets its own preview link. It works like the GitLab CI/CD you already use, without a pipeline file.
+The site goes live at `https://angular-portfolio.<your-subdomain>.workers.dev`. Every push to `main` redeploys it, like the GitLab CI/CD you already use, without a pipeline file.
 
-If your pages.dev address is different from `francisbiasbas.pages.dev`, update `siteUrl` in `profile.ts` so link previews point to the right place.
+Update `siteUrl` in `src/app/content/profile.ts` to your real address so link previews point to the right place.
+
+To deploy from your own machine instead: `npx wrangler login`, then `npm run deploy`.
 
 ### Custom domain (optional)
 
-In the Pages project, open **Custom domains** → **Set up a domain**. You can buy one through Cloudflare Registrar (about USD 10 a year for a .com) and it connects with no DNS work.
+In the Worker, open **Settings → Domains & Routes** → **Add** → **Custom domain**. You can buy one through Cloudflare Registrar (about USD 10 a year for a .com) and it connects with no DNS work.
