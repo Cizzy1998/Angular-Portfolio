@@ -1,0 +1,26 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a routerLink="/" class="brand" aria-label="Home">
+      <span class="mark" aria-hidden="true">FB</span>
+      <span>{{ profile.name }}</span>
+    </a>
+    <nav aria-label="Main">
+      <a routerLink="/" fragment="work">Work</a>
+      <a routerLink="/" fragment="approach">Approach</a>
+      <a routerLink="/" fragment="experience">Experience</a>
+      <a routerLink="/" fragment="contact" class="cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span>© {{ year }} {{ profile.name }}</span>
+    <span>Built with Angular and Claude Code.</span>
+  </div>
+</footer>

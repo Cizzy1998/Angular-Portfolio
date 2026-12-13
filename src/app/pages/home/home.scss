@@ -1,0 +1,247 @@
+.section {
+  margin-top: 7rem;
+}
+.muted {
+  color: var(--muted);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 4rem;
+  align-items: end;
+  padding-top: 6rem;
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-top: 3.5rem;
+  }
+}
+.eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+h1 {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  margin: 1rem 0 1.5rem;
+}
+.intro {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 38rem;
+  margin-bottom: 2rem;
+}
+
+/* "Title block" card, borrowed from architectural drawing sheets */
+.sheet {
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  dl {
+    margin: 0;
+  }
+  div {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+  dt {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  dd {
+    margin: 0;
+    font-weight: 500;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+}
+
+.work-list {
+  margin-top: 1.5rem;
+}
+.work-card {
+  display: grid;
+  grid-template-columns: 4rem 1fr 2rem;
+  gap: 1.5rem;
+  align-items: start;
+  padding: 2.25rem 0;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  transition: padding 0.2s;
+  &:hover {
+    padding-left: 0.75rem;
+    h3 {
+      color: var(--accent);
+    }
+    .arrow {
+      transform: translateX(4px);
+      color: var(--accent);
+    }
+  }
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    .arrow {
+      display: none;
+    }
+  }
+}
+.idx {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--muted);
+}
+.kicker {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.work-card h3 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 0.75rem;
+  transition: color 0.15s;
+}
+.summary {
+  color: var(--muted);
+  max-width: 42rem;
+  margin-bottom: 1rem;
+}
+.arrow {
+  font-size: 1.5rem;
+  transition: transform 0.2s;
+}
+
+.lede {
+  font-size: 1.25rem;
+  max-width: 40rem;
+  margin-top: 1.5rem;
+}
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 2.5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1.5px solid var(--ink);
+  border-left: 1px solid var(--line);
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+  li {
+    padding: 1.5rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--card);
+  }
+  h3 {
+    font-size: 1.3rem;
+    margin: 0.75rem 0 0.5rem;
+  }
+  p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+}
+.step-num {
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 4rem;
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+}
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  li {
+    padding: 1.25rem 0 1.25rem 1.5rem;
+    border-left: 1.5px solid var(--line);
+    position: relative;
+    &::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 1.6rem;
+      width: 8px;
+      height: 8px;
+      background: var(--paper);
+      border: 1.5px solid var(--accent);
+    }
+    &:first-child::before {
+      background: var(--accent);
+    }
+  }
+  h3 {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0;
+  }
+  .period {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .company {
+    color: var(--accent);
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+  .muted {
+    font-size: 0.95rem;
+  }
+}
+.skills {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+.skill-group h3 {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  letter-spacing: 0;
+}
+
+.contact-inner {
+  padding: 3rem 0 1rem;
+}
+.big {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  max-width: 48rem;
+  margin-bottom: 2rem;
+}
