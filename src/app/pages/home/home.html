@@ -1,0 +1,124 @@
+<section class="hero wrap">
+  <div class="hero-text">
+    <p class="eyebrow">{{ profile.role }} · {{ profile.location }}</p>
+    <h1>{{ profile.headline }}</h1>
+    <p class="intro">{{ profile.intro }}</p>
+    <div class="actions">
+      <a class="btn primary" routerLink="/" fragment="work">See the work</a>
+      <a class="btn" [href]="profile.links.linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+      @if (profile.links.resume) {
+        <a class="btn" [href]="profile.links.resume">Resume</a>
+      }
+    </div>
+  </div>
+  <aside class="sheet" aria-label="At a glance">
+    <dl>
+      <div>
+        <dt>Now</dt>
+        <dd>Tribe Lead & Product Owner, Cognitif Inc.</dd>
+      </div>
+      <div>
+        <dt>Builds with</dt>
+        <dd>Angular · .NET · SQL Server · Claude Code</dd>
+      </div>
+      <div>
+        <dt>Background</dt>
+        <dd>UI/UX design, architecture</dd>
+      </div>
+      <div>
+        <dt>Open to</dt>
+        <dd>
+          @for (r of profile.openTo; track r) {
+            <span class="chip">{{ r }}</span>
+          }
+        </dd>
+      </div>
+    </dl>
+  </aside>
+</section>
+
+<section id="work" class="wrap section">
+  <h2 class="label"><span class="num">01</span> Selected work</h2>
+  <div class="work-list">
+    @for (c of work; track c.slug; let i = $index) {
+      <a class="work-card" [routerLink]="['/work', c.slug]">
+        <span class="idx">{{ pad(i + 1) }}</span>
+        <div class="work-body">
+          <p class="kicker">{{ c.kicker }}</p>
+          <h3>{{ c.title }}</h3>
+          <p class="summary">{{ c.summary }}</p>
+          <div class="chips">
+            @for (s of c.stack; track s) {
+              <span class="chip">{{ s }}</span>
+            }
+          </div>
+        </div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    }
+  </div>
+</section>
+
+<section id="approach" class="wrap section">
+  <h2 class="label"><span class="num">02</span> How I work</h2>
+  <p class="lede">
+    From a client's request to software in production, with AI agents doing the typing and me owning
+    the judgment.
+  </p>
+  <ol class="steps">
+    @for (s of approach; track s.title; let i = $index) {
+      <li>
+        <span class="step-num">{{ pad(i + 1) }}</span>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.body }}</p>
+      </li>
+    }
+  </ol>
+</section>
+
+<section id="experience" class="wrap section two-col">
+  <div>
+    <h2 class="label"><span class="num">03</span> Experience</h2>
+    <ol class="timeline">
+      @for (r of experience; track r.title) {
+        <li>
+          <p class="period">{{ r.period }}</p>
+          <h3>{{ r.title }}</h3>
+          <p class="company">{{ r.company }}</p>
+          <p class="muted">{{ r.summary }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+  <div>
+    <h2 class="label"><span class="num">04</span> Skills</h2>
+    <div class="skills">
+      @for (g of skills; track g.label) {
+        <div class="skill-group">
+          <h3>{{ g.label }}</h3>
+          <div class="chips">
+            @for (s of g.items; track s) {
+              <span class="chip">{{ s }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap section contact">
+  <h2 class="label"><span class="num">05</span> Contact</h2>
+  <div class="contact-inner">
+    <h2 class="big">Have a problem your clients keep asking about? Let's talk.</h2>
+    <div class="actions">
+      <a class="btn primary" [href]="profile.links.linkedin" target="_blank" rel="noopener"
+        >Message me on LinkedIn ↗</a
+      >
+      <a class="btn" [href]="profile.links.github" target="_blank" rel="noopener">GitHub ↗</a>
+      @if (profile.links.email) {
+        <a class="btn" [href]="'mailto:' + profile.links.email">{{ profile.links.email }}</a>
+      }
+    </div>
+  </div>
+</section>

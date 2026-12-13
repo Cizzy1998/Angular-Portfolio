@@ -1,0 +1,129 @@
+@use '@fontsource-variable/fraunces';
+@use '@fontsource-variable/inter';
+
+:root {
+  --paper: #f5f3ee;
+  --card: #fbfaf7;
+  --ink: #16181d;
+  --muted: #5d6270;
+  --line: #dcd8ce;
+  --accent: #2348d6;
+  --accent-soft: #e3e8fb;
+  --serif: 'Fraunces Variable', Georgia, serif;
+  --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111317;
+    --card: #181b21;
+    --ink: #ecebe6;
+    --muted: #9aa0ad;
+    --line: #2a2e36;
+    --accent: #8ba3ff;
+    --accent-soft: #1d2440;
+  }
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 450;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+p {
+  margin: 0;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.wrap {
+  width: min(1120px, 100% - 3rem);
+  margin-inline: auto;
+}
+
+/* Section label in the style of a drawing-sheet title block */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font: 500 0.75rem/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .num {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+}
+.chip {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: var(--card);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.25rem;
+  font: 600 0.95rem/1 var(--sans);
+  text-decoration: none;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  transition:
+    background 0.15s,
+    color 0.15s;
+  &:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  &.primary {
+    background: var(--ink);
+    color: var(--paper);
+    &:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
