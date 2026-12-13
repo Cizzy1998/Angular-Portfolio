@@ -1,10 +1,10 @@
 # Francis Biasbas · Portfolio
 
-Personal portfolio built with Angular 22 (standalone components, signals) and prerendered to static HTML, hosted on Cloudflare.
+Personal portfolio built with Angular 22 (standalone components, signals) and prerendered to static HTML, hosted on Vercel.
 
 ## Run it locally
 
-You need Node.js 22 LTS or newer.
+You need Node.js 22.22 or newer (the build on Vercel uses Node 24).
 
 ```bash
 npm install
@@ -33,24 +33,18 @@ To add a resume download, export the resume to PDF, save it as `public/resume.pd
 - `src/app/app.routes.server.ts` tells Angular to prerender every route, including one page per case study. The build output is plain HTML, CSS and JS, so it loads fast and shows properly in Google and LinkedIn link previews.
 - `angular.json` uses `"outputMode": "static"`, so there is no server to run or pay for.
 
-## Deploy to Cloudflare (Workers, one-time setup)
+## Deploy to Vercel (one-time setup)
 
-The site deploys as a Cloudflare Worker that serves static files. `wrangler.jsonc` tells Cloudflare where the built files are, and `.node-version` pins the exact Node version for the build, so no dashboard variables are needed.
+`vercel.json` holds the build settings, so the defaults Vercel shows are already right. The free Hobby plan covers a personal portfolio.
 
-1. In https://dash.cloudflare.com go to **Workers & Pages** → **Create** → **Import a repository**, and pick `Angular-Portfolio`.
-2. Build settings:
-   - Build command: `npm run build`
-   - Deploy command: `npx wrangler deploy` (the default)
-   - Non-production branch deploy command: `npx wrangler versions upload` (the default)
-3. The Worker name must match `name` in `wrangler.jsonc` (`angular-portfolio`).
-4. Under **Settings → Build → Branch control**, keep `main` as the production branch and turn on builds for non-production branches, so pull requests get a preview link.
+1. Sign up at https://vercel.com with **Continue with GitHub**.
+2. Click **Add New… → Project**, then **Import** next to `Angular-Portfolio`. If it isn't listed, click **Adjust GitHub App Permissions** and give Vercel access to the repo.
+3. Leave the settings as they are and click **Deploy**.
 
-The site goes live at `https://angular-portfolio.<your-subdomain>.workers.dev`. Every push to `main` redeploys it, like the GitLab CI/CD you already use, without a pipeline file.
+Your site goes live at `https://<project-name>.vercel.app`. Every push to `main` redeploys it, and every pull request gets its own preview link in a comment on the PR. It works like the GitLab CI/CD you already use, without a pipeline file.
 
 Update `siteUrl` in `src/app/content/profile.ts` to your real address so link previews point to the right place.
 
-To deploy from your own machine instead: `npx wrangler login`, then `npm run deploy`.
-
 ### Custom domain (optional)
 
-In the Worker, open **Settings → Domains & Routes** → **Add** → **Custom domain**. You can buy one through Cloudflare Registrar (about USD 10 a year for a .com) and it connects with no DNS work.
+In the Vercel project, open **Settings → Domains** and add your domain. You can buy one through Vercel or any registrar (about USD 10 a year for a .com).

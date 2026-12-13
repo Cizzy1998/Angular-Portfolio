@@ -19,7 +19,7 @@ export const profile = {
     // Put your exported resume at public/resume.pdf and set this to '/resume.pdf'.
     resume: '',
   },
-  siteUrl: 'https://francisbiasbas.pages.dev',
+  siteUrl: 'https://angular-portfolio.vercel.app',
 };
 
 export interface ApproachStep {
